@@ -1,0 +1,33 @@
+import pandas as pd
+#temporary oru sample data create panrom(csv file ilatha nala)
+data = {
+    'Brand':['Hyundai','Maruti','Honda','Toyota',None],
+    'Year':[2018,2019,None,2021,2020],
+    'Price':[550000,480000,600000,950000,700000]
+}
+
+df = pd.DataFrame(data)
+
+#first 5 rows print panrathu
+print(df.head())
+
+#Missing values check panrathu
+print(df.isnull().sum())
+
+#step2
+#Missing value irukara rows ah drop panrathu(Cleaning)
+df_cleaned =df.dropna()
+print("\n---After Cleaning Missing Values---")
+print(df_cleaned)
+
+#Data oda statistical summary(mean,min,max etc.)pakurthu
+print("\n---Summary Statistics---")
+print(df.describe())
+
+#step3
+#Data Analysis/Visualization or grouping
+
+#step3 brand od avg price ennanu cal panrathu (groupby use pani)
+print('\n---Average Price by Brand---')
+avg_price = df.groupby('Brand')['Price'].mean()
+print(avg_price)
